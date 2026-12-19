@@ -13,19 +13,20 @@ if (-not (Test-Path $setup)) {
     throw "No se encontró el instalador en: $setup"
 }
 
-# 1. Actualizar version.json y assets/update_config.json
+# 1. Actualizar version.json y assets/update_config.json (UTF-8 sin BOM)
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $verObj = [ordered]@{
     version = $Version
     url     = "https://github.com/VHHugo/Halcones-Dorados-PCB/releases/latest/download/Halcones_Dorados_PCB_Setup.exe"
     notes   = $Notes
 }
-$verObj | ConvertTo-Json -Depth 3 | Set-Content (Join-Path $proj "version.json") -Encoding UTF8
+[System.IO.File]::WriteAllText((Join-Path $proj "version.json"), ($verObj | ConvertTo-Json -Depth 3), $utf8NoBom)
 
 $cfgObj = [ordered]@{
     current_version     = $Version
     update_manifest_url = "https://raw.githubusercontent.com/VHHugo/Halcones-Dorados-PCB/main/version.json"
 }
-$cfgObj | ConvertTo-Json -Depth 3 | Set-Content (Join-Path $proj "assets\update_config.json") -Encoding UTF8
+[System.IO.File]::WriteAllText((Join-Path $proj "assets\update_config.json"), ($cfgObj | ConvertTo-Json -Depth 3), $utf8NoBom)
 
 # 2. Subir cambios a GitHub
 Set-Location $proj

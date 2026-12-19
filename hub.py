@@ -225,7 +225,7 @@ class HalconesPCBHub(QMainWindow):
         cur_ver = "1.0.0"
         url = ""
         try:
-            with open(cfg_path, "r", encoding="utf-8") as f:
+            with open(cfg_path, "r", encoding="utf-8-sig") as f:
                 cfg = json.load(f)
                 cur_ver = cfg.get("current_version", "1.0.0")
                 url = cfg.get("update_manifest_url", "").strip()
@@ -250,7 +250,7 @@ class HalconesPCBHub(QMainWindow):
         def worker():
             try:
                 with urllib.request.urlopen(url, timeout=6) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
+                    data = json.loads(resp.read().decode("utf-8-sig"))
                 latest = data.get("version", cur_ver)
                 dl_url = data.get("url", "")
                 notes = data.get("notes", "")
@@ -277,7 +277,7 @@ class HalconesPCBHub(QMainWindow):
 
         try:
             with urllib.request.urlopen(url, timeout=6) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
+                data = json.loads(resp.read().decode("utf-8-sig"))
             latest = data.get("version", cur_ver)
             dl_url = data.get("url", "")
             notes = data.get("notes", "")
