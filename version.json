@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
-  "url": "https://github.com/VHHugo/Halcones-Dorados-PCB/releases/latest/download/Halcones_Dorados_PCB_Setup.exe",
-  "notes": "CNC v1.0.1: Control de movimiento con teclas de direccion (flechas XY y RePag/AvPag para Z) y correccion de botones encimados en pantalla completa."
+    "version":  "1.0.2",
+    "url":  "https://github.com/VHHugo/Halcones-Dorados-PCB/releases/latest/download/Halcones_Dorados_PCB_Setup.exe",
+    "notes":  "CNC v1.0.2: Jog continuo proporcional con flechas del teclado, botones de cero individual (X/Y/Z), límites de ejes, sonda Z con límite de 3mm, fondo blanco en vista previa y protección de mesa en 4 puntos."
 }
