@@ -1,5 +1,5 @@
 {
-    "version":  "1.0.3",
+    "version":  "1.0.4",
     "url":  "https://github.com/VHHugo/Halcones-Dorados-PCB/releases/latest/download/Halcones_Dorados_PCB_Setup.exe",
-    "notes":  "v1.0.3: Bloqueo de instancia única en CNC (evita conflicto COM), detector inteligente de puertos USB-Serial (CH340/Arduino primero, Bluetooth al final), traducción clara de errores/alarmas GRBL (error:9, ALARM:4), botón rápido Invertir Sonda (\\), pestañas numeradas + Guía rápida, crédito TESVG y licencia MIT."
+    "notes":  "v1.0.4: Levantamiento automático de 3.5 mm antes de calibrar/sondear (evita errores si la broca ya toca el cobre), detección de roce de baquelita durante el recorrido con ventana de aviso, y botón Guía Rápida más visible."
 }
