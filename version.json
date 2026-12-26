@@ -1,5 +1,5 @@
 {
-    "version":  "1.0.2",
+    "version":  "1.0.3",
     "url":  "https://github.com/VHHugo/Halcones-Dorados-PCB/releases/latest/download/Halcones_Dorados_PCB_Setup.exe",
-    "notes":  "CNC v1.0.2: Jog continuo proporcional con flechas del teclado, botones de cero individual (X/Y/Z), límites de ejes, sonda Z con límite de 3mm, fondo blanco en vista previa y protección de mesa en 4 puntos."
+    "notes":  "v1.0.3: Bloqueo de instancia única en CNC (evita conflicto COM), detector inteligente de puertos USB-Serial (CH340/Arduino primero, Bluetooth al final), traducción clara de errores/alarmas GRBL (error:9, ALARM:4), botón rápido Invertir Sonda (\\), pestañas numeradas + Guía rápida, crédito TESVG y licencia MIT."
 }
