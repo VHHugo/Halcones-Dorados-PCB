@@ -137,7 +137,7 @@ class HalconesPCBHub(QMainWindow):
         root.addLayout(cards, 1)
 
         # Footer
-        lbl_foot = QLabel("POWER BY:  HUGO VH   |   TESVG (Club de Robótica)   |   ANTIGRAVITY IA   |   FLATCAM EVO")
+        lbl_foot = QLabel("POWER BY:  HUGO VH   |   TESVG (Falcon's Tech)   |   ANTIGRAVITY IA   |   FLATCAM EVO")
         lbl_foot.setAlignment(Qt.AlignmentFlag.AlignCenter)
         lbl_foot.setStyleSheet("color: #D4AF37; font-size: 9pt; font-weight: 700; padding-top: 4px;")
         root.addWidget(lbl_foot)
