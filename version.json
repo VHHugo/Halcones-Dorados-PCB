@@ -1,5 +1,5 @@
 {
-    "version":  "1.0.5",
+    "version":  "1.0.6",
     "url":  "https://github.com/VHHugo/Halcones-Dorados-PCB/releases/latest/download/Halcones_Dorados_PCB_Setup.exe",
-    "notes":  "v1.0.5: Botones Abrir G-Code y Guía Rápida visibles sobre el visor sin desbordar la barra superior, y las 4 pestañas derechas ajustadas para verse completas."
+    "notes":  "v1.0.6: Botones Abrir G-Code y Guía Rápida visibles sobre el visor, las 4 pestañas derechas completas sin recorte y crédito actualizado a TESVG (Falcon\u0027s Tech)."
 }
