@@ -137,7 +137,7 @@ class HalconesPCBHub(QMainWindow):
         root.addLayout(cards, 1)
 
         # Footer
-        lbl_foot = QLabel("POWER BY:  HUGO VH   |   ANTIGRAVITY IA   |   FLATCAM EVO")
+        lbl_foot = QLabel("POWER BY:  HUGO VH   |   TESVG (Club de Robótica)   |   ANTIGRAVITY IA   |   FLATCAM EVO")
         lbl_foot.setAlignment(Qt.AlignmentFlag.AlignCenter)
         lbl_foot.setStyleSheet("color: #D4AF37; font-size: 9pt; font-weight: 700; padding-top: 4px;")
         root.addWidget(lbl_foot)
@@ -204,21 +204,27 @@ class HalconesPCBHub(QMainWindow):
             if os.path.exists(p):
                 subprocess.Popen([p], cwd=os.path.dirname(p))
                 return
-        QMessageBox.warning(self, "Halcones Dorados PCB", f"No se encontró el ejecutable de {name}.")
+        QMessageBox.warning(
+            self,
+            "Halcones Dorados PCB",
+            f"No se encontró el módulo '{name}'.\n\n"
+            "Si descargaste el código fuente (.zip), recuerda instalar la versión completa usando\n"
+            "Halcones_Dorados_PCB_Setup.exe desde GitHub Releases."
+        )
 
     def _launch_gcode(self):
         base = app_dir()
-        self._launch_exe([
-            os.path.join(base, "GCode", "Halcones_Dorados_GCODE.exe"),
-            r"C:\flatcam_beta_test\dist\Halcones_Dorados_GCODE\Halcones_Dorados_GCODE.exe",
-        ], "Halcones Dorados G-CODE", "Halcones Dorados G-CODE")
+        candidates = [os.path.join(base, "GCode", "Halcones_Dorados_GCODE.exe")]
+        if not getattr(sys, 'frozen', False):
+            candidates.append(os.path.abspath(os.path.join(base, "..", "Halcones_Dorados_PCB", "dist", "Halcones_Dorados_PCB", "GCode", "Halcones_Dorados_GCODE.exe")))
+        self._launch_exe(candidates, "Halcones Dorados G-CODE", "Halcones Dorados G-CODE")
 
     def _launch_cnc(self):
         base = app_dir()
-        self._launch_exe([
-            os.path.join(base, "CNC", "Halcones_Dorados_CNC.exe"),
-            r"C:\Users\LOQ\.gemini\antigravity\scratch\Halcones_Dorados_CNC\dist\Halcones_Dorados_CNC\Halcones_Dorados_CNC.exe",
-        ], "Halcones Dorados CNC", "Halcones Dorados CNC")
+        candidates = [os.path.join(base, "CNC", "Halcones_Dorados_CNC.exe")]
+        if not getattr(sys, 'frozen', False):
+            candidates.append(os.path.abspath(os.path.join(base, "..", "Halcones_Dorados_CNC", "dist", "Halcones_Dorados_CNC", "Halcones_Dorados_CNC.exe")))
+        self._launch_exe(candidates, "Halcones Dorados CNC", "Halcones Dorados CNC")
 
     def _read_update_config(self):
         cfg_path = resource_path(os.path.join("assets", "update_config.json"))

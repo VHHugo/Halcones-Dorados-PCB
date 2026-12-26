@@ -28,6 +28,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "C:\Users\LOQ\.gemini\antigravity\scratch\Halcones_Dorados_PCB\dist\Halcones_Dorados_PCB\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "C:\Users\LOQ\.gemini\antigravity\scratch\Halcones_Dorados_PCB\LICENSE_FLATCAM.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
