@@ -1,5 +1,5 @@
 {
-    "version":  "1.0.4",
+    "version":  "1.0.5",
     "url":  "https://github.com/VHHugo/Halcones-Dorados-PCB/releases/latest/download/Halcones_Dorados_PCB_Setup.exe",
-    "notes":  "v1.0.4: Levantamiento automático de 3.5 mm antes de calibrar/sondear (evita errores si la broca ya toca el cobre), detección de roce de baquelita durante el recorrido con ventana de aviso, y botón Guía Rápida más visible."
+    "notes":  "v1.0.5: Botones Abrir G-Code y Guía Rápida visibles sobre el visor sin desbordar la barra superior, y las 4 pestañas derechas ajustadas para verse completas."
 }
